@@ -33,8 +33,8 @@ class Patient(Person):
             raise InvalidInputError("Disease cannot be empty.")
         self.disease = disease
         
-        def __str__(self):
-            return f"Patient[ID: {self.person_id}, Name: {self.name}, Age: {self.age}, Gender: {self.gender}, Disease: {self.disease}]"
+    def __str__(self):
+        return f"Patient[ID: {self.person_id}, Name: {self.name}, Age: {self.age}, Gender: {self.gender}, Disease: {self.disease}]"
         
 class Doctor(Person):      
     """ Doctor class inherits from Person """
@@ -45,8 +45,8 @@ class Doctor(Person):
             raise InvalidInputError("Specialization cannot be empty.")
         self.specialization = specialization
         
-        def __str__(self):
-            return f"Doctor[ID: {self.person_id}, Name: {self.name}, Age: {self.age}, Gender: {self.gender}, Specialization: {self.specialization}]"
+    def __str__(self):
+        return f"Doctor[ID: {self.person_id}, Name: {self.name}, Age: {self.age}, Gender: {self.gender}, Specialization: {self.specialization}]"
         
 class Appointment:
     """ Appointment class to manage appointments between patients and doctors """
@@ -56,10 +56,10 @@ class Appointment:
             raise InvalidInputError("Appointment ID cannot be empty.")
         
         if not patient_id.strip():
-            raise InvalidInputError("Appointment ID cannot be empty.")
+            raise InvalidInputError("Patient ID cannot be empty.")
         
         if not doctor_id.strip():
-            raise InvalidInputError("Appointment ID cannot be empty.")
+            raise InvalidInputError("Doctor ID cannot be empty.")
         
         if not date.strip():
             raise InvalidInputError("Date cannot be empty.")
@@ -70,5 +70,5 @@ class Appointment:
         self.date = date
         
     def __str__(self):
-        return f"Appointment[ID: {self.appointment_id}, Patient: {self.patient.name}, Doctor: {self.doctor.name}, Date: {self.date}]"
+        return f"Appointment[ID: {self.appointment_id}, Patient ID: {self.patient_id}, Doctor ID: {self.doctor_id}, Date: {self.date}]"
     
